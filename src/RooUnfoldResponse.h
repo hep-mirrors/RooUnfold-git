@@ -14,6 +14,7 @@
 #include "TRandom.h"
 #include "RooAbsData.h"
 #include "TH1.h"
+#include <vector>
 #if ROOT_VERSION_CODE >= ROOT_VERSION(5,0,0)
 #include "TVectorDfwd.h"
 #else
@@ -177,11 +178,28 @@ public:
   virtual Long64_t Merge (TCollection* others);
   virtual Long64_t FakeEntries() const;                // Return number of bins with fakes
 
+  // Event-level storage for algorithms that need raw MC events (e.g. BRU, OmniFold).
+  // FillEvent stores raw (x_true, y_meas, weight) triples AND fills the standard response matrix.
+
+  struct ResponseEvent {
+    Double_t xt;   // true value
+    Double_t xr;   // measured (reco) value
+    Double_t w;    // weight
+  };
+
+  virtual Int_t FillEvent (Double_t xr, Double_t xt, Double_t w= 1.0);  // Fill 1D response + store event
+  void SetResponseEvents (const std::vector<ResponseEvent>& events);     // Set events externally and rebuild response
+  Bool_t HasEventData () const { return !_events.empty(); }              // Check if event-level data is available
+  const std::vector<ResponseEvent>& GetResponseEvents () const { return _events; }
+  Long64_t GetNEvents () const { return _events.size(); }
+
 private:
   virtual Int_t Miss1D (Double_t xt, Double_t w= 1.0);  // Fill missed event into 1D Response Matrix (with weight)
   virtual Int_t Miss2D (Double_t xt, Double_t yt, Double_t w= 1.0);  // Fill missed event into 2D Response Matrix (with weight)
   virtual Int_t Fake1D (Double_t xr, Double_t w= 1.0);  // Fill fake event into 1D Response Matrix (with weight)
   virtual Int_t Fake2D (Double_t xr, Double_t yr, Double_t w= 1.0);  // Fill fake event into 2D Response Matrix (with weight)
+
+  std::vector<ResponseEvent> _events;  // Raw event-level data for event-based algorithms
 
   ClassDef (RooUnfoldResponse, 1) // Respose Matrix
 };

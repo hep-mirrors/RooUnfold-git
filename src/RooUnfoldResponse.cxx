@@ -899,6 +899,7 @@ RooUnfoldResponse::Setup(const RooUnfoldResponse& rhs)
 {
   //! Copy data from another RooUnfoldResponseT<class Hist, class Hist2D>
   _overflow= rhs._overflow;
+  _events= rhs._events;
   return Setup(clone(rhs.Hmeasured()), clone(rhs.Htruth()), clone(rhs.Hresponse()));
 }
 
@@ -1247,6 +1248,36 @@ Long64_t RooUnfoldResponse::FakeEntries() const
 {
   //! Return number of fake entries
   return _fak ? entries(_fak) : 0.0;
+}
+
+ Int_t
+RooUnfoldResponse::FillEvent (Double_t xr, Double_t xt, Double_t w)
+{
+  //! Fill 1D Response Matrix and store the raw event for BRU unfolding.
+  //! This calls the standard Fill() to populate the 2D response histogram,
+  //! and additionally stores the (xt, xr, w) triple for event-level access.
+  _events.push_back({xt, xr, w});
+  return Fill(xr, xt, w);
+}
+
+void
+RooUnfoldResponse::SetResponseEvents (const std::vector<ResponseEvent>& events)
+{
+  //! Set event-level data externally and rebuild the standard response matrix.
+  //! This clears any existing response and refills it from the provided events.
+  //! Events outside the measured range are treated as misses.
+  _events = events;
+  Reset();
+  for (const auto& evt : _events) {
+    // Check if measured value is within the response histogram range
+    Double_t xlo = _mes->GetXaxis()->GetXmin();
+    Double_t xhi = _mes->GetXaxis()->GetXmax();
+    if (evt.xr >= xlo && evt.xr <= xhi) {
+      Fill(evt.xr, evt.xt, evt.w);
+    } else {
+      Miss1D(evt.xt, evt.w);
+    }
+  }
 }
 
 ClassImp (RooUnfoldResponse)
