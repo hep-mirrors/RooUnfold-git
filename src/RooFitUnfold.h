@@ -2,6 +2,7 @@
 #ifndef ROOFitUNFOLD_HH
 #define ROOFitUNFOLD_HH
 #include "RooUnfold.h"
+#include <RVersion.h>
 
 #ifndef NOROOFIT
 #include <RooAbsPdf.h>
@@ -151,7 +152,18 @@ public:
   virtual void printMetaArgs(std::ostream &os) const override;
   virtual RooAbsArg::CacheMode canNodeBeCached() const override;
   virtual void setCacheAndTrackHints(RooArgSet &) override;
-  
+
+  // ROOT 6.30 added a virtual translate() to RooAbsArg for AOT codegen.
+  // We don't implement it (RooUnfoldFunc is not codegen-friendly) but
+  // need an explicit override on builds where the base class declares
+  // it, otherwise the vtable references the base symbol and fails to
+  // link if the runtime doesn't export it (seen on conda ROOT 6.30.4).
+  // Older ROOT (<6.30) doesn't declare translate(), so the override
+  // would be invalid there.
+#if ROOT_VERSION_CODE >= ROOT_VERSION(6,30,0)
+  virtual void translate(RooFit::Detail::CodeSquashContext &) const override {}
+#endif
+
   virtual Bool_t redirectServersHook(const RooAbsCollection& newServerList, Bool_t mustReplaceAll, Bool_t nameChange, Bool_t isRecursive) override;
 
   RooArgList* makeParameterList() const;

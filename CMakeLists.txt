@@ -20,7 +20,7 @@ option (RooUnfoldGenerateCMakeConfig "generate a RooUnfoldConfig.cmake file for 
 unset(RooUnfoldTests)
 option (RooUnfoldTests "enable testing" OFF)
 
-find_package( ROOT COMPONENTS Tree Unfold Matrix Hist RIO MathCore Physics RooFitCore RooFit HistFactory Graf Postscript Gpad XMLParser REQUIRED)
+find_package( ROOT COMPONENTS Tree Matrix Hist RIO MathCore Physics RooFitCore RooFit HistFactory Graf Postscript Gpad XMLParser REQUIRED)
 
 set(ROOUNFOLD_SOURCE_DIR src)
 set(ROOUNFOLD_HEADER_DIR src)
@@ -29,6 +29,16 @@ include(cmake/source.cmake)
 
 if(ROOT_VERSION VERSION_LESS 6.20)
   SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${EXTRA_FLAGS} -g -DNO_WRAPPERPDF")
+endif()
+
+# ROOT 6.30+ ships VecCore headers that trigger
+# -Wmissing-template-arg-list-after-template-kw on recent Clang.
+# Suppress the warning if the compiler accepts the flag.
+include(CheckCXXCompilerFlag)
+check_cxx_compiler_flag("-Wno-missing-template-arg-list-after-template-kw"
+                        HAS_NO_MISSING_TEMPLATE_KW)
+if(HAS_NO_MISSING_TEMPLATE_KW)
+  SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-missing-template-arg-list-after-template-kw")
 endif()
 
 execute_process( COMMAND ln -sf ${RooUnfoldHeaders} -t ${CMAKE_CURRENT_BINARY_DIR} )

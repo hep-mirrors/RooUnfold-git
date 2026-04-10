@@ -2,7 +2,15 @@
 foreach(UnitTest ${RooUnfoldUnitTests})
 get_filename_component(Test ${UnitTest} NAME_WE)
 add_executable(${Test} ${UnitTest})
-target_link_libraries(${Test} PUBLIC RooUnfoldTests gcov)
+# gcov is needed on Linux+GCC for the -fprofile-arcs/-ftest-coverage
+# instrumentation set in cmake/source.cmake.  On macOS the coverage
+# symbols are part of the Clang runtime and 'gcov' is not a separate
+# library, so we omit it there.
+if(APPLE)
+  target_link_libraries(${Test} PUBLIC RooUnfoldTests)
+else()
+  target_link_libraries(${Test} PUBLIC RooUnfoldTests gcov)
+endif()
 endforeach()
 
 file(GLOB test_bayes "test/test_bayes.cxx")
