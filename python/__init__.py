@@ -6,6 +6,7 @@ RooUnfoldBinByBin = ROOT.RooUnfoldBayes
 RooUnfoldInvert = ROOT.RooUnfoldInvert
 RooUnfoldSvd = ROOT.RooUnfoldSvd
 RooUnfoldTUnfold = ROOT.RooUnfoldTUnfold
+RooUnfoldBru = ROOT.RooUnfoldBru
 RooUnfoldSpec = ROOT.RooUnfoldSpec
 RooUnfoldFunc = ROOT.RooUnfoldFunc
 RooFitUnfoldResponse = ROOT.RooFitUnfoldResponse

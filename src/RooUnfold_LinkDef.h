@@ -43,5 +43,9 @@
 #pragma link C++ class RooUnfoldErrors+;
 #pragma link C++ class RooUnfoldParms+;
 #pragma link C++ class RooUnfoldInvert+;
+#pragma link C++ class RooUnfoldBru+;
+#ifndef NOROOFIT
+#pragma link C++ class RooUnfoldBruT<RooUnfolding::RooFitHist,RooUnfolding::RooFitHist>+;
+#endif
 
 #endif

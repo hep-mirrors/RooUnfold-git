@@ -97,6 +97,7 @@
 #include "RooUnfoldTUnfold.h"
 #endif
 #include "RooUnfoldIds.h"
+#include "RooUnfoldBru.h"
 #include "RooUnfoldHelpers.h"
 #include "RooUnfoldTH1Helpers.h"
 
@@ -119,6 +120,7 @@ template<class Hist,class Hist2D> const typename RooUnfoldT<Hist,Hist2D>::Algori
 template<class Hist,class Hist2D> const typename RooUnfoldT<Hist,Hist2D>::Algorithm RooUnfoldT<Hist,Hist2D>::kIDS = RooUnfolding::kIDS;
 template<class Hist,class Hist2D> const typename RooUnfoldT<Hist,Hist2D>::Algorithm RooUnfoldT<Hist,Hist2D>::kGP = RooUnfolding::kGP; 
 template<class Hist,class Hist2D> const typename RooUnfoldT<Hist,Hist2D>::Algorithm RooUnfoldT<Hist,Hist2D>::kPoisson = RooUnfolding::kPoisson;
+template<class Hist,class Hist2D> const typename RooUnfoldT<Hist,Hist2D>::Algorithm RooUnfoldT<Hist,Hist2D>::kBru = RooUnfolding::kBru;
 template<class Hist,class Hist2D> const typename RooUnfoldT<Hist,Hist2D>::ErrorTreatment RooUnfoldT<Hist,Hist2D>::kNoError = RooUnfolding::kNoError;
 template<class Hist,class Hist2D> const typename RooUnfoldT<Hist,Hist2D>::ErrorTreatment RooUnfoldT<Hist,Hist2D>::kErrors = RooUnfolding::kErrors;
 template<class Hist,class Hist2D> const typename RooUnfoldT<Hist,Hist2D>::ErrorTreatment RooUnfoldT<Hist,Hist2D>::kCovariance = RooUnfolding::kCovariance;
@@ -197,8 +199,11 @@ RooUnfoldT<Hist,Hist2D>::New (RooUnfolding::Algorithm alg, const RooUnfoldRespon
     break;
   case kPoisson:
     unfold = new RooUnfoldPoissonT<Hist,Hist2D> (res,meas);
-    break; 
-  /* 
+    break;
+  case kBru:
+    unfold = new RooUnfoldBruT<Hist,Hist2D> (res,meas);
+    break;
+  /*
   case kDagostini:
     cerr << "RooUnfoldDagostini is not available" << endl;
     return 0;

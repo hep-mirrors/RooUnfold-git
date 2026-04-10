@@ -28,7 +28,8 @@ namespace RooUnfolding {
     //kDagostini,          //   RooUnfoldDagostini
     kIDS,                //   RooUnfoldIds
     kGP,                 //   RooUnfoldGP
-    kPoisson             //   RooUnfoldPoisson
+    kPoisson,            //   RooUnfoldPoisson
+    kBru                 //   RooUnfoldBru
   };
 
   enum ErrorTreatment {  // Error treatment:
