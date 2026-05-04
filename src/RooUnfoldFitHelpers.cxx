@@ -62,9 +62,7 @@ namespace {
     const RooRealProxy& px = pois->*RooPoissonHackResult<RooPoissonMean>::ptr;
     RooProduct* prod = const_cast<RooProduct*>(dynamic_cast<const RooProduct*>(&(px.arg())));
     RooArgList compList(prod->components());
-    RooFIter citr(compList.fwdIterator());
-    RooAbsArg* arg;
-    while((arg = citr.next())){
+    for (auto* arg : compList) {
       RooRealVar* gamma = dynamic_cast<RooRealVar*>(arg);
       if(gamma) return gamma;
     }
@@ -108,9 +106,7 @@ namespace {
 namespace {
   template<class T> T* findLeafServer(RooAbsArg* rr, const char* name){
     if(!rr) return NULL;
-    RooFIter sIter = rr->serverMIterator();
-    RooAbsArg* server = NULL;
-    while ((server=sIter.next())) {
+    for (auto* server : rr->servers()) {
       if(!server) continue;
       if(strcmp(server->GetName(),name) == 0 && (server->InheritsFrom(RooRealVar::Class()) || server->InheritsFrom(RooCategory::Class()))){
         return dynamic_cast<T*>(server);
@@ -728,9 +724,7 @@ namespace RooUnfolding { // section 2: non-trivial helpers
 
 
   RooFitHist::RooFitHist(RooHistFunc* hf, const RooArgList& obslist, double uncThreshold){
-    RooFIter itr(obslist.fwdIterator());
-    RooAbsArg* arg = NULL;
-    while((arg = (RooAbsArg*)itr.next())){
+    for (auto* arg : obslist) {
       if(!arg) continue;
       if(!hf->dependsOn(*arg)) continue;
       this->_obs.push_back(arg);
@@ -746,13 +740,11 @@ namespace RooUnfolding { // section 2: non-trivial helpers
     TString name(dh->GetName());
     TString title(dh->GetTitle());
     RooHistFunc* hf = new RooHistFunc(TString::Format("%s_Values",name.Data()),title,obslist,*dh);
-    RooFIter itr(obslist.fwdIterator());
-    RooAbsArg* arg = NULL;
-    while((arg = (RooAbsArg*)itr.next())){
+    for (auto* arg : obslist) {
       if(!arg) continue;
       if(!hf->dependsOn(*arg)) continue;
       this->_obs.push_back(arg);
-    }    
+    }
     if(uncThreshold >= 0){
       this->_func = this->setupErrors(hf,dh,uncThreshold);
     } else {
@@ -1093,10 +1085,8 @@ void RooUnfolding::importToWorkspace(RooWorkspace* ws, RooAbsData* object){
 
 void RooUnfolding::setGammaUncertainties(RooWorkspace* ws){
   RooArgSet pdfs (ws->allPdfs());
-  RooFIter itr(pdfs.fwdIterator());
-  TPRegexp re("gamma_stat_.*");    
-  RooAbsArg* obj = NULL;;
-  while((obj = itr.next())){
+  TPRegexp re("gamma_stat_.*");
+  for (auto* obj : pdfs) {
     RooPoisson* pois = dynamic_cast<RooPoisson*>(obj);
     if(!pois) continue;
     if(!re.Match(pois->GetName())) continue;
@@ -1111,28 +1101,23 @@ const RooArgSet* RooUnfolding::getObservables(const RooHistFunc* f){
 }
 
 void RooUnfolding::printClients(const RooAbsArg* obj){
-  TIterator* itr = obj->clientIterator();
-  TObject* x;
   std::cout << obj << " " << obj->ClassName() << " " << obj->GetName() << " has the following clients" << std::endl;
-  while((x = itr->Next())){
+  for (auto* x : obj->clients()) {
     std::cout << "  " << x << " " << x->ClassName() << " " << x->GetName() << std::endl;
   }
 }
 void RooUnfolding::printServers(const RooAbsArg* obj){
-  TIterator* itr = obj->serverIterator();
-  TObject* x;
   std::cout << obj << " " << obj->ClassName() << " " << obj->GetName() << " has the following servers" << std::endl;
-  while((x = itr->Next())){
+  for (auto* x : obj->servers()) {
     std::cout << "  " << x << " " << x->ClassName() << " " << x->GetName() << std::endl;
   }
-}  
+}
 
  template<class ObjT,class ListT>std::vector<ObjT*> RooUnfolding::matchingObjects(const ListT* c, const char* pattern){
   TPRegexp re(pattern);
   std::vector<ObjT*> retval;
-  RooFIter itr(c->fwdIterator());
-  ObjT* arg = NULL;
-  while((arg = (ObjT*)itr.next())){
+  for (auto* base : *c) {
+    ObjT* arg = dynamic_cast<ObjT*>(base);
     if(!arg) continue;
     if(re.Match(arg->GetName())){
       retval.push_back(arg);
@@ -1148,10 +1133,8 @@ std::vector<RooAbsReal*> RooUnfolding::matchingObjects(const RooAbsCollection* c
 RooArgSet RooUnfolding::allVars(RooWorkspace* ws, const char* pattern){
   TPRegexp re(pattern);
   RooArgSet allVars(ws->allVars());
-  RooFIter itr(allVars.fwdIterator());
-  RooAbsArg* arg = NULL;
   RooArgSet retval;
-  while((arg = itr.next())){
+  for (auto* arg : allVars) {
     if(!arg) continue;
     if(re.Match(arg->GetName())){
       retval.add(*arg,true);

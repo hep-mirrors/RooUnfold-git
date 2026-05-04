@@ -153,14 +153,14 @@ public:
   virtual RooAbsArg::CacheMode canNodeBeCached() const override;
   virtual void setCacheAndTrackHints(RooArgSet &) override;
 
-  // ROOT 6.30 added a virtual translate() to RooAbsArg for AOT codegen.
-  // We don't implement it (RooUnfoldFunc is not codegen-friendly) but
-  // need an explicit override on builds where the base class declares
-  // it, otherwise the vtable references the base symbol and fails to
-  // link if the runtime doesn't export it (seen on conda ROOT 6.30.4).
-  // Older ROOT (<6.30) doesn't declare translate(), so the override
-  // would be invalid there.
-#if ROOT_VERSION_CODE >= ROOT_VERSION(6,30,0)
+  // ROOT 6.30 - 6.34 declared a virtual translate(CodeSquashContext&)
+  // on RooAbsArg for AOT codegen.  We provide an empty override because
+  // the base default implementation is not always exported (seen on
+  // conda ROOT 6.30.4), causing the vtable for RooUnfoldFunc to fail
+  // to link.  Older ROOT (<6.30) doesn't declare translate(); ROOT
+  // 6.36+ removed it (codegen moved to RooFit::Experimental::CodegenContext
+  // via free functions), so the override is only valid in this window.
+#if ROOT_VERSION_CODE >= ROOT_VERSION(6,30,0) && ROOT_VERSION_CODE < ROOT_VERSION(6,36,0)
   virtual void translate(RooFit::Detail::CodeSquashContext &) const override {}
 #endif
 
