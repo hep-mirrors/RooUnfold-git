@@ -15,11 +15,9 @@ stages:
   stage: doc
   image: blang/latex:ubuntu
 
-.standalone: &standalone    
-  image: rootproject/root:6.22.00-ubuntu20.04
-  before_script:
-    - apt-get update
-    - apt-get -y install python
+.standalone: &standalone
+  image: rootproject/root:6.38.00-ubuntu25.10
+  before_script: []
 
 .doxygen: &doxygen
   <<: *standalone
