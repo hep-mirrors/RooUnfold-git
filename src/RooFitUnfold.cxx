@@ -683,9 +683,12 @@ TMatrixD RooUnfoldSpec::makeCovarianceMatrix() const
    // Initialize the covariance matrix with zeros
    TMatrixD covarianceMatrix(bins, bins);
 
-   // Process shape and norm uncertainties for _reco and _bkg
-   addToCovarianceMatrix(_reco, covarianceMatrix);
-   addToCovarianceMatrix(_bkg, covarianceMatrix);
+   // Process shape and norm uncertainties for _reco and _bkg.
+   // Skip a container if no nominal histogram was supplied (its _nom is null).
+   if (_reco._nom)
+      addToCovarianceMatrix(_reco, covarianceMatrix);
+   if (_bkg._nom)
+      addToCovarianceMatrix(_bkg, covarianceMatrix);
 
    return covarianceMatrix;
 }
