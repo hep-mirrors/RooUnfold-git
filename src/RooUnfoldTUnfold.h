@@ -44,12 +44,21 @@ public:
    RooUnfoldTUnfoldT(const RooUnfoldTUnfoldT &rhs);              // copy constructor
    virtual ~RooUnfoldTUnfoldT();                                 // destructor
    RooUnfoldTUnfoldT &operator=(const RooUnfoldTUnfoldT &rhs);   // assignment operator
-   RooUnfoldTUnfoldT(const RooUnfoldResponseT<Hist, Hist2D> *res, const Hist *meas,
-                     TUnfold::ERegMode reg = TUnfold::kRegModeDerivative, Bool_t handleFakes = false,
-                     const char *name = 0, const char *title = 0);
+   // Simple overloads that don't reference TUnfold:: in the public API.
+   // Required because the bundled TUnfold uses `#define TUnfold TUnfoldV17`
+   // for the class rename, which doesn't survive cling's name-mangling
+   // for JIT calls.  The ERegMode-taking overloads still exist below
+   // and continue to work in fully-compiled C++ contexts.
+   RooUnfoldTUnfoldT(const RooUnfoldResponseT<Hist, Hist2D> *res, const Hist *meas, const char *name = 0,
+                     const char *title = 0);
    RooUnfoldTUnfoldT(const RooUnfoldResponseT<Hist, Hist2D> *res, const Hist *meas, Double_t tau,
-                     TUnfold::ERegMode reg = TUnfold::kRegModeDerivative, Bool_t handleFakes = false,
                      const char *name = 0, const char *title = 0);
+
+   RooUnfoldTUnfoldT(const RooUnfoldResponseT<Hist, Hist2D> *res, const Hist *meas, TUnfold::ERegMode reg,
+                     Bool_t handleFakes = false, const char *name = 0, const char *title = 0);
+   RooUnfoldTUnfoldT(const RooUnfoldResponseT<Hist, Hist2D> *res, const Hist *meas, Double_t tau,
+                     TUnfold::ERegMode reg, Bool_t handleFakes = false, const char *name = 0,
+                     const char *title = 0);
 
    virtual void Reset() override;
    TUnfold *Impl();

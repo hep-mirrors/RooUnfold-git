@@ -67,6 +67,26 @@ RooUnfoldTUnfoldT<Hist, Hist2D>::RooUnfoldTUnfoldT(const RooUnfoldTUnfoldT &rhs)
    CopyData(rhs);
 }
 
+// Simple overloads that don't reference TUnfold:: in their signature.
+// See header for rationale (cling/dictionary issue with the
+// `#define TUnfold TUnfoldV17` macro).
+template <class Hist, class Hist2D>
+RooUnfoldTUnfoldT<Hist, Hist2D>::RooUnfoldTUnfoldT(const RooUnfoldResponseT<Hist, Hist2D> *res, const Hist *meas,
+                                                   const char *name, const char *title)
+   : RooUnfoldT<Hist, Hist2D>(res, meas, name, title), _reg_method(TUnfold::kRegModeDerivative), _handleFakes(false)
+{
+   Init();
+}
+
+template <class Hist, class Hist2D>
+RooUnfoldTUnfoldT<Hist, Hist2D>::RooUnfoldTUnfoldT(const RooUnfoldResponseT<Hist, Hist2D> *res, const Hist *meas,
+                                                   Double_t tau, const char *name, const char *title)
+   : RooUnfoldT<Hist, Hist2D>(res, meas, name, title), _reg_method(TUnfold::kRegModeDerivative), _handleFakes(false)
+{
+   Init();
+   FixTau(tau);
+}
+
 template <class Hist, class Hist2D>
 RooUnfoldTUnfoldT<Hist, Hist2D>::RooUnfoldTUnfoldT(const RooUnfoldResponseT<Hist, Hist2D> *res, const Hist *meas,
                                                    TUnfold::ERegMode reg, Bool_t handleFakes, const char *name,
