@@ -51,14 +51,13 @@ public:
    // and continue to work in fully-compiled C++ contexts.
    RooUnfoldTUnfoldT(const RooUnfoldResponseT<Hist, Hist2D> *res, const Hist *meas, const char *name = 0,
                      const char *title = 0);
-   RooUnfoldTUnfoldT(const RooUnfoldResponseT<Hist, Hist2D> *res, const Hist *meas, Double_t tau,
-                     const char *name = 0, const char *title = 0);
+   RooUnfoldTUnfoldT(const RooUnfoldResponseT<Hist, Hist2D> *res, const Hist *meas, Double_t tau, const char *name = 0,
+                     const char *title = 0);
 
    RooUnfoldTUnfoldT(const RooUnfoldResponseT<Hist, Hist2D> *res, const Hist *meas, TUnfold::ERegMode reg,
                      Bool_t handleFakes = false, const char *name = 0, const char *title = 0);
-   RooUnfoldTUnfoldT(const RooUnfoldResponseT<Hist, Hist2D> *res, const Hist *meas, Double_t tau,
-                     TUnfold::ERegMode reg, Bool_t handleFakes = false, const char *name = 0,
-                     const char *title = 0);
+   RooUnfoldTUnfoldT(const RooUnfoldResponseT<Hist, Hist2D> *res, const Hist *meas, Double_t tau, TUnfold::ERegMode reg,
+                     Bool_t handleFakes = false, const char *name = 0, const char *title = 0);
 
    virtual void Reset() override;
    TUnfold *Impl();
