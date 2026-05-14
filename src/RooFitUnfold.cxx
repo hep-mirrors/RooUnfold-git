@@ -773,10 +773,10 @@ THStack *RooUnfoldSpec::makeMeasuredBreakdownHistogram() const
       vars.push_back(Variable<TH1>(static_cast<RooRealVar *>(obs)));
    }
 
-   //auto *sig_nom = stathist(hists, vars, _reco, "sig_stat", "signal statistics", kRed, this->_useDensity,
-                            // this->_includeUnderflowOverflow);
-   //auto *bkg_nom = stathist(hists, vars, _bkg, "bkg_stat", "background statistics", kBlue, this->_useDensity,
-                            // this->_includeUnderflowOverflow);
+   // auto *sig_nom = stathist(hists, vars, _reco, "sig_stat", "signal statistics", kRed, this->_useDensity,
+   //  this->_includeUnderflowOverflow);
+   // auto *bkg_nom = stathist(hists, vars, _bkg, "bkg_stat", "background statistics", kBlue, this->_useDensity,
+   //  this->_includeUnderflowOverflow);
 
    addshapes(hists, vars, _reco, "sig_shape", "signal shape systematic", kRed, this->_useDensity,
              this->_includeUnderflowOverflow);
@@ -807,8 +807,8 @@ THStack *RooUnfoldSpec::makeTruthBreakdownHistogram() const
       vars.push_back(Variable<TH1>(static_cast<RooRealVar *>(obs)));
    }
 
-   //auto *sig_nom = stathist(hists, vars, _truth, "sig_stat", "signal statistics", kRed, this->_useDensity,
-                            // this->_includeUnderflowOverflow);
+   // auto *sig_nom = stathist(hists, vars, _truth, "sig_stat", "signal statistics", kRed, this->_useDensity,
+   //  this->_includeUnderflowOverflow);
 
    addshapes(hists, vars, _truth, "sig_shape", "signal shape systematic", kRed, this->_useDensity,
              this->_includeUnderflowOverflow);

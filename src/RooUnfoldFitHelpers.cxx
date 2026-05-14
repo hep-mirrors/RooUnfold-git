@@ -1234,7 +1234,7 @@ std::vector<RooRealVar *> getObservables(const RooAbsReal *h)
 std::vector<double>
 h2Xhelper(const RooAbsReal *h, const std::vector<RooRealVar *> &observables, bool overflow, bool correctDensity)
 {
-  (void)overflow; 
+   (void)overflow;
    std::vector<double> values;
 
    // Helper function to recursively loop over bins in multiple dimensions
@@ -1673,9 +1673,9 @@ template <>
 RooFitHist *createHist<RooFitHist, RooFitHist>(const TVectorT<double> &vec, const char *name, const char *title,
                                                const std::vector<Variable<RooFitHist>> &x, bool overflow)
 {
-  (void)vec;
-  (void)overflow;
-  (void)x;
+   (void)vec;
+   (void)overflow;
+   (void)x;
 
    // Throw a runtime error when invoked
    throw std::runtime_error(std::string("createHist<RooFitHist> with TVectorT is not supported: ") + "name: " + name +
@@ -1688,10 +1688,10 @@ RooFitHist *
 createHist<RooFitHist, RooFitHist>(const TVectorT<double> &vec, const TVectorT<double> &errvec, const char *name,
                                    const char *title, const std::vector<Variable<RooFitHist>> &x, bool overflow)
 {
-  (void)vec;
-  (void)errvec;
-  (void)overflow;
-  (void)x;
+   (void)vec;
+   (void)errvec;
+   (void)overflow;
+   (void)x;
    // Throw a runtime error when invoked
    throw std::runtime_error(std::string("createHist<RooFitHist> with TVectorT and error vector is not supported: ") +
                             "name: " + name + ", title: " + title);

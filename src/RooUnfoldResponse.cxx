@@ -1135,8 +1135,8 @@ RooUnfoldResponse &RooUnfoldResponse::Setup(const TH1 *measured, const TH1 *trut
 
    double mlow = _mes->GetXaxis()->GetXmin();
    double mhigh = _mes->GetXaxis()->GetXmax();
-   //double tlow = _tru->GetXaxis()->GetXmin();
-   //double thigh = _tru->GetXaxis()->GetXmax();
+   // double tlow = _tru->GetXaxis()->GetXmin();
+   // double thigh = _tru->GetXaxis()->GetXmax();
 
    _fak = createHist<TH1>("fakes", "Fakes", Variable<TH1>(nBins(response, RooUnfolding::X), mlow, mhigh, "xm"));
 
@@ -1167,8 +1167,8 @@ Int_t RooUnfoldResponse::Fill(Double_t xr, Double_t xt, Double_t w)
    assert(GetDimensionMeasured() == 1 && GetDimensionTruth() == 1);
    assert(nBins(_mes) * nBins(_tru) == nBins(_res));
    ClearCache();
-   //Int_t bin_m = fill(_mes, xr, w);
-   //Int_t bin_t = fill(_tru, xt, w);
+   // Int_t bin_m = fill(_mes, xr, w);
+   // Int_t bin_t = fill(_tru, xt, w);
    int retval = fill(_res, xr, xt, w);
    return retval;
 }

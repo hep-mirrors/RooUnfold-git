@@ -369,7 +369,7 @@ template <class Hist, class Hist2D>
 void RooUnfoldTUnfoldT<Hist, Hist2D>::GetCov() const
 {
    //! Get covariance matrix
-   //int nm = this->response()->Vmeasured().GetNrows();
+   // int nm = this->response()->Vmeasured().GetNrows();
    int nt = this->response()->Vtruth().GetNrows();
 
    if (!_unf)
