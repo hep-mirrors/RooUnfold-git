@@ -30,6 +30,8 @@ extra-args = ["-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_TOOLCHAIN_FILE=./cmake/cond
 # https://pixi.sh/latest/build/dependency_types/#build-dependencies
 [package.build-dependencies]
 root_base = ">=6.36.4,<6.39"
+c-compiler = "*"
+cxx-compiler = "*"
 
 [package.host-dependencies]
 root_base = ">=6.36.4,<6.39"
