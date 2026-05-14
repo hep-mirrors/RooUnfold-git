@@ -15,7 +15,7 @@ RooUnfold = { path = "." }
 
 # pixi-build info
 [package]
-name = "roounfold"
+name = "Roounfold"
 version = "3.0.5"
 
 [package.build.backend]
