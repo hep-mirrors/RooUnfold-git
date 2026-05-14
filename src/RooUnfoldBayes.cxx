@@ -279,7 +279,6 @@ void RooUnfoldBayesT<Hist, Hist2D>::unfold() const
       if (kiter > 0) {
          assert_compat(this->_P0C, PbarCi);
          this->_P0C = PbarCi;
-         this->_N0C, _nbartrue;
          this->_N0C = this->_nbartrue;
       }
 

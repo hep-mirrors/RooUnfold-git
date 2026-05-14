@@ -551,7 +551,7 @@ void RooUnfoldT<Hist, Hist2D>::GetErrors() const
 
    this->GetCov();
    _cache._variances.ResizeTo(nt);
-   for (size_t i = 0; i < nt; ++i) {
+   for (int i = 0; i < nt; ++i) {
       _cache._variances(i) = _cache._cov(i, i);
    }
    _cache._haveErrors = true;

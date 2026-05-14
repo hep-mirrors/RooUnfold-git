@@ -42,7 +42,7 @@ struct Variable<TH1> {
    Variable(RooRealVar *var) { RooUnfolding::setup(var, _nBins, _min, _max, _bounds); }
    Variable(int nBins, const double *bounds, const char *) : _nBins(nBins), _min(bounds[0]), _max(bounds[nBins])
    {
-      for (size_t i = 0; i <= nBins; ++i) {
+      for (int i = 0; i <= nBins; ++i) {
          _bounds.push_back(bounds[i]);
       }
    }
@@ -60,7 +60,7 @@ struct Variable<TH2> {
    Variable(RooRealVar *var) { RooUnfolding::setup(var, _nBins, _min, _max, _bounds); }
    Variable(int nBins, const double *bounds, const char *) : _nBins(nBins), _min(bounds[0]), _max(bounds[nBins])
    {
-      for (size_t i = 0; i <= nBins; ++i) {
+      for (int i = 0; i <= nBins; ++i) {
          _bounds.push_back(bounds[i]);
       }
    }
@@ -78,7 +78,7 @@ struct Variable<TH3> {
    Variable(RooRealVar *var) { RooUnfolding::setup(var, _nBins, _min, _max, _bounds); }
    Variable(int nBins, const double *bounds, const char *) : _nBins(nBins), _min(bounds[0]), _max(bounds[nBins])
    {
-      for (size_t i = 0; i <= nBins; ++i) {
+      for (int i = 0; i <= nBins; ++i) {
          _bounds.push_back(bounds[i]);
       }
    }

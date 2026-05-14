@@ -700,6 +700,7 @@ TH2 *RooUnfoldSpec::makeCovarianceHistogram() const
 }
 
 namespace {
+/*
 TH1 *stathist(std::vector<TH1 *> &hists, const std::vector<Variable<TH1>> &vars,
               const RooUnfoldSpec::HistContainer &cont, const char *name, const char *title, int color, bool useDensity,
               bool includeUnderflowOverflow)
@@ -713,6 +714,7 @@ TH1 *stathist(std::vector<TH1 *> &hists, const std::vector<Variable<TH1>> &vars,
    hists.push_back(variance);
    return variance;
 };
+*/
 
 void addshapes(std::vector<TH1 *> &hists, const std::vector<Variable<TH1>> &vars,
                const RooUnfoldSpec::HistContainer &cont, const char *name, const char *title, int color,
@@ -771,10 +773,10 @@ THStack *RooUnfoldSpec::makeMeasuredBreakdownHistogram() const
       vars.push_back(Variable<TH1>(static_cast<RooRealVar *>(obs)));
    }
 
-   auto *sig_nom = stathist(hists, vars, _reco, "sig_stat", "signal statistics", kRed, this->_useDensity,
-                            this->_includeUnderflowOverflow);
-   auto *bkg_nom = stathist(hists, vars, _bkg, "bkg_stat", "background statistics", kBlue, this->_useDensity,
-                            this->_includeUnderflowOverflow);
+   //auto *sig_nom = stathist(hists, vars, _reco, "sig_stat", "signal statistics", kRed, this->_useDensity,
+                            // this->_includeUnderflowOverflow);
+   //auto *bkg_nom = stathist(hists, vars, _bkg, "bkg_stat", "background statistics", kBlue, this->_useDensity,
+                            // this->_includeUnderflowOverflow);
 
    addshapes(hists, vars, _reco, "sig_shape", "signal shape systematic", kRed, this->_useDensity,
              this->_includeUnderflowOverflow);
@@ -805,8 +807,8 @@ THStack *RooUnfoldSpec::makeTruthBreakdownHistogram() const
       vars.push_back(Variable<TH1>(static_cast<RooRealVar *>(obs)));
    }
 
-   auto *sig_nom = stathist(hists, vars, _truth, "sig_stat", "signal statistics", kRed, this->_useDensity,
-                            this->_includeUnderflowOverflow);
+   //auto *sig_nom = stathist(hists, vars, _truth, "sig_stat", "signal statistics", kRed, this->_useDensity,
+                            // this->_includeUnderflowOverflow);
 
    addshapes(hists, vars, _truth, "sig_shape", "signal shape systematic", kRed, this->_useDensity,
              this->_includeUnderflowOverflow);
@@ -829,7 +831,7 @@ void RooUnfoldSpec::addStatToCovarianceMatrix(const HistContainer &histContainer
 {
    const int bins = covarianceMatrix.GetNrows();
    auto counts = h2v(histContainer._nom, false, this->_useDensity);
-   for (size_t i = 0; i < bins; ++i) {
+   for (int i = 0; i < bins; ++i) {
       // asusming sqrt(n) uncertainties, so the variance is the central value
       covarianceMatrix(i, i) += counts[i];
    }

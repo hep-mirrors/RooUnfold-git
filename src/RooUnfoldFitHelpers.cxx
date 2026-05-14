@@ -1010,7 +1010,7 @@ RooFitHist::RooFitHist(RooDataHist *dh, const RooArgList &obslist, double uncThr
 RooAbsReal *makeParamHistFunc(const char *name, const char *title, const RooArgList &obslist,
                               const std::vector<RooRealVar *> &gamma)
 {
-   if (::nBins(&obslist) != gamma.size()) {
+   if (static_cast<size_t>(::nBins(&obslist)) != gamma.size()) {
       throw std::runtime_error("makeParamHistFunc: inconsistent number of bins and gamma parameters");
    }
    RooArgList gammas;
@@ -1192,11 +1192,11 @@ TVectorD subtract<RooUnfolding::RooFitHist, TVectorD>(const TVectorD &orig, cons
                                                       bool overflow, bool correctDensity)
 {
    TVectorD res(orig);
-   size_t n = nBins(hist, overflow);
+   Int_t n = nBins(hist, overflow);
    if (res.GetNrows() != n) {
       throw std::runtime_error("mismatch in number of bins");
    }
-   for (size_t i = 0; i < n; ++i) {
+   for (int i = 0; i < n; ++i) {
       double vol = binVolume(hist, i, overflow);
       res[i] -= binContent(hist, i, overflow) * (correctDensity ? vol : 1.);
    }
@@ -1234,6 +1234,7 @@ std::vector<RooRealVar *> getObservables(const RooAbsReal *h)
 std::vector<double>
 h2Xhelper(const RooAbsReal *h, const std::vector<RooRealVar *> &observables, bool overflow, bool correctDensity)
 {
+  (void)overflow; 
    std::vector<double> values;
 
    // Helper function to recursively loop over bins in multiple dimensions
@@ -1672,6 +1673,9 @@ template <>
 RooFitHist *createHist<RooFitHist, RooFitHist>(const TVectorT<double> &vec, const char *name, const char *title,
                                                const std::vector<Variable<RooFitHist>> &x, bool overflow)
 {
+  (void)vec;
+  (void)overflow;
+  (void)x;
 
    // Throw a runtime error when invoked
    throw std::runtime_error(std::string("createHist<RooFitHist> with TVectorT is not supported: ") + "name: " + name +
@@ -1684,7 +1688,10 @@ RooFitHist *
 createHist<RooFitHist, RooFitHist>(const TVectorT<double> &vec, const TVectorT<double> &errvec, const char *name,
                                    const char *title, const std::vector<Variable<RooFitHist>> &x, bool overflow)
 {
-
+  (void)vec;
+  (void)errvec;
+  (void)overflow;
+  (void)x;
    // Throw a runtime error when invoked
    throw std::runtime_error(std::string("createHist<RooFitHist> with TVectorT and error vector is not supported: ") +
                             "name: " + name + ", title: " + title);

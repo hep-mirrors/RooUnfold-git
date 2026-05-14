@@ -223,7 +223,7 @@ template <class Hist, class Hist2D>
 void RooUnfoldGPT<Hist, Hist2D>::Unfold() const
 {
    int nt = this->response()->Vtruth().GetNrows();
-   int nm = this->response()->Vmeasured().GetNrows();
+   //int nm = this->response()->Vmeasured().GetNrows();
 
    if (_kernel == 2) {
       std::cout << "ERROR: The Gibbs kernel is not fully implemented yet. Please use the radial kernel for now."
